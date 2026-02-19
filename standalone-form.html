@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Анкета кандидата</title>
+    <style>
+      :root {
+        --bg: #f2efe8;
+        --card: #fffdf9;
+        --ink: #1b2b33;
+        --line: #d7d0c2;
+        --accent: #0f7a67;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(130deg, #f7f3eb, #e9f1ef);
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(960px, 94vw);
+        margin: 24px auto;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 1.45rem;
+      }
+
+      .intro {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        color: #4b5a60;
+      }
+
+      form {
+        display: grid;
+        gap: 10px;
+      }
+
+      label {
+        display: grid;
+        gap: 4px;
+        font-weight: bold;
+        font-size: 0.95rem;
+      }
+
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 10px;
+        width: 100%;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      input[type="file"] {
+        background: #fff;
+        padding: 8px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: bold;
+        padding: 11px 14px;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .muted {
+        color: #4b5a60;
+        font-size: 0.9rem;
+      }
+
+      .ok {
+        color: #0f7a67;
+        font-weight: bold;
+      }
+
+      .err {
+        color: #9f2f22;
+        font-weight: bold;
+      }
+
+      .schedule-block {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .schedule-title {
+        font-weight: bold;
+        font-size: 0.95rem;
+      }
+
+      .schedule-row {
+        display: grid;
+        grid-template-columns: minmax(140px, 180px) 1fr 1fr;
+        gap: 8px 12px;
+        align-items: start;
+        border-top: 1px dashed var(--line);
+        padding-top: 8px;
+      }
+
+      .schedule-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .schedule-day {
+        font-weight: bold;
+        font-size: 0.9rem;
+      }
+
+      .slot-option {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: normal;
+        font-size: 0.9rem;
+      }
+
+      .slot-option input {
+        width: auto;
+        margin: 0;
+      }
+
+      .birth-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .birth-preview {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 10px;
+        background: #fff;
+        font-weight: normal;
+      }
+
+      @media (max-width: 760px) {
+        .wrap {
+          width: 96vw;
+          margin: 12px auto;
+        }
+
+        .card {
+          padding: 12px;
+          border-radius: 12px;
+        }
+
+        h1 {
+          font-size: 1.22rem;
+          line-height: 1.25;
+        }
+
+        label {
+          font-size: 0.92rem;
+        }
+
+        .schedule-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Анкета кандидата на должность администратора / аниматора</h1>
+        <p class="intro">Заполните все поля и загрузите фотографию.</p>
+
+        <form id="anketaForm">
+          <label>
+            1. Фамилия, имя, отчество
+            <input name="fullName" placeholder="Иванов Иван Иванович" required />
+          </label>
+          <label>
+            2. Дата рождения
+            <div class="birth-grid">
+              <select id="birthDay" required>
+                <option value="">День</option>
+              </select>
+              <select id="birthMonth" required>
+                <option value="">Месяц</option>
+              </select>
+              <select id="birthYear" required>
+                <option value="">Год</option>
+              </select>
+            </div>
+            <div id="birthPreview" class="birth-preview muted">Выберите день, месяц и год</div>
+          </label>
+          <input id="birthDateAge" name="birthDateAge" type="hidden" />
+          <label>
+            3. Контактный телефон
+            <input name="phone" placeholder="+7 999 123-45-67" required />
+          </label>
+          <label>
+            4. Telegram id
+            <input name="telegramId" placeholder="@username" required />
+          </label>
+          <label>
+            5. Фактический адрес проживания
+            <textarea name="address" rows="2" placeholder="г. Москва, ул. Ленина, д. 10, кв. 5" required></textarea>
+          </label>
+          <label>
+            6. Адрес проживания по прописке
+            <textarea
+              name="addressRegistered"
+              rows="2"
+              placeholder="г. Москва, ул. Пушкина, д. 3, кв. 12"
+              required
+            ></textarea>
+          </label>
+          <label>
+            7. Паспорт (серия, номер)
+            <input name="passportSeriesNumber" placeholder="4512 345678" required />
+          </label>
+          <label>
+            8. Кем выдан паспорт
+            <textarea
+              name="passportIssuedBy"
+              rows="2"
+              placeholder="ОВД Тверского района г. Москвы"
+              required
+            ></textarea>
+          </label>
+          <label>
+            9. Образование
+            <textarea
+              name="education"
+              rows="2"
+              placeholder="Среднее специальное, Колледж сервиса, 2023"
+              required
+            ></textarea>
+          </label>
+          <label>
+            10. Опыт работы (место, должность, обязанности, период работы)
+            <textarea
+              name="experience"
+              rows="3"
+              placeholder="Кафе «Уют», администратор, 1 год: работа с гостями, касса, графики"
+              required
+            ></textarea>
+          </label>
+          <label>
+            11. Навыки (работа с клиентами, организация мероприятий, касса и др.)
+            <textarea
+              name="skills"
+              rows="3"
+              placeholder="коммуникация, кассовая дисциплина, работа в команде, стрессоустойчивость"
+              required
+            ></textarea>
+          </label>
+          <label>
+            12. Почему хотите работать у нас?
+            <textarea
+              name="motivation"
+              rows="3"
+              placeholder="нравится сфера сервиса, хочу развиваться в работе с клиентами"
+              required
+            ></textarea>
+          </label>
+
+          <div class="schedule-block">
+            <div class="schedule-title">13. Удобный график работы (отметьте, когда можете)</div>
+            <div class="muted">Отметьте подходящие дни и смены.</div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Понедельник</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Понедельник: 12:00-19:00 (если нет ДР)" />
+                12:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Понедельник: 12:00-21:00 (если есть ДР)" />
+                12:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Вторник</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Вторник: 12:00-19:00 (если нет ДР)" />
+                12:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Вторник: 12:00-21:00 (если есть ДР)" />
+                12:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Среда</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Среда: 12:00-19:00 (если нет ДР)" />
+                12:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Среда: 12:00-21:00 (если есть ДР)" />
+                12:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Четверг</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Четверг: 12:00-19:00 (если нет ДР)" />
+                12:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Четверг: 12:00-21:00 (если есть ДР)" />
+                12:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Пятница</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Пятница: 12:00-19:00 (если нет ДР)" />
+                12:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Пятница: 12:00-21:00 (если есть ДР)" />
+                12:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Суббота</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Суббота: 10:00-19:00 (если нет ДР)" />
+                10:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Суббота: 10:00-21:00 (если есть ДР)" />
+                10:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Воскресенье</div>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Воскресенье: 10:00-19:00 (если нет ДР)" />
+                10:00-19:00 (если нет ДР)
+              </label>
+              <label class="slot-option">
+                <input class="schedule-slot" type="checkbox" value="Воскресенье: 10:00-21:00 (если есть ДР)" />
+                10:00-21:00 (если есть ДР)
+              </label>
+            </div>
+
+            <input id="scheduleField" name="schedule" type="hidden" />
+          </div>
+
+          <label>
+            14. Своё фото
+            <input id="photoInput" type="file" accept="image/*" required />
+          </label>
+          <input id="photoDataUrl" name="photoDataUrl" type="hidden" />
+          <input id="photoName" name="photoName" type="hidden" />
+
+          <label>
+            Дата заполнения
+            <input id="filledDate" name="filledDate" type="date" required />
+          </label>
+
+          <button id="submitBtn" type="submit">Отправить анкету</button>
+          <div id="status" class="muted"></div>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("anketaForm");
+      const statusEl = document.getElementById("status");
+      const submitBtn = document.getElementById("submitBtn");
+      const birthDay = document.getElementById("birthDay");
+      const birthMonth = document.getElementById("birthMonth");
+      const birthYear = document.getElementById("birthYear");
+      const birthPreview = document.getElementById("birthPreview");
+      const birthDateAge = document.getElementById("birthDateAge");
+      const filledDate = document.getElementById("filledDate");
+      const scheduleField = document.getElementById("scheduleField");
+      const photoInput = document.getElementById("photoInput");
+      const photoDataUrl = document.getElementById("photoDataUrl");
+      const photoName = document.getElementById("photoName");
+      const API_URL = "/api/applications";
+      const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
+      const MONTHS_RU = [
+        "Январь",
+        "Февраль",
+        "Март",
+        "Апрель",
+        "Май",
+        "Июнь",
+        "Июль",
+        "Август",
+        "Сентябрь",
+        "Октябрь",
+        "Ноябрь",
+        "Декабрь",
+      ];
+
+      function todayLocal() {
+        const now = new Date();
+        const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function setStatus(text, cls) {
+        statusEl.textContent = text;
+        statusEl.className = cls || "muted";
+      }
+
+      function buildScheduleText() {
+        const selected = Array.from(form.querySelectorAll(".schedule-slot:checked"))
+          .map((item) => item.value)
+          .filter(Boolean);
+        return selected.map((item) => `- ${item}`).join("\n");
+      }
+
+      function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("Не удалось прочитать файл."));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function fillBirthSelects() {
+        for (let day = 1; day <= 31; day += 1) {
+          birthDay.add(new Option(String(day), String(day)));
+        }
+
+        for (let month = 1; month <= 12; month += 1) {
+          birthMonth.add(new Option(MONTHS_RU[month - 1], String(month)));
+        }
+
+        const currentYear = new Date().getFullYear();
+        for (let year = currentYear; year >= currentYear - 120; year -= 1) {
+          birthYear.add(new Option(String(year), String(year)));
+        }
+      }
+
+      function buildBirthDateAge() {
+        const day = Number(birthDay.value || 0);
+        const month = Number(birthMonth.value || 0);
+        const year = Number(birthYear.value || 0);
+        if (!day || !month || !year) {
+          throw new Error("Укажите дату рождения.");
+        }
+
+        const parsed = new Date(Date.UTC(year, month - 1, day));
+        if (
+          parsed.getUTCFullYear() !== year ||
+          parsed.getUTCMonth() + 1 !== month ||
+          parsed.getUTCDate() !== day
+        ) {
+          throw new Error("Укажите корректную дату рождения.");
+        }
+
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth() + 1;
+        const currentDay = today.getDate();
+
+        let age = currentYear - year;
+        if (currentMonth < month || (currentMonth === month && currentDay < day)) {
+          age -= 1;
+        }
+
+        if (age < 0 || age > 120) {
+          throw new Error("Укажите корректную дату рождения.");
+        }
+
+        const dd = String(day).padStart(2, "0");
+        const mm = String(month).padStart(2, "0");
+        return `${dd}.${mm}.${year} (возраст: ${age})`;
+      }
+
+      function updateBirthPreview() {
+        birthDateAge.value = "";
+        if (!birthDay.value || !birthMonth.value || !birthYear.value) {
+          birthPreview.textContent = "Выберите день, месяц и год";
+          birthPreview.className = "birth-preview muted";
+          return;
+        }
+
+        try {
+          const value = buildBirthDateAge();
+          birthDateAge.value = value;
+          birthPreview.textContent = value;
+          birthPreview.className = "birth-preview";
+        } catch (err) {
+          birthPreview.textContent = err.message;
+          birthPreview.className = "birth-preview err";
+        }
+      }
+
+      fillBirthSelects();
+      birthDay.addEventListener("change", updateBirthPreview);
+      birthMonth.addEventListener("change", updateBirthPreview);
+      birthYear.addEventListener("change", updateBirthPreview);
+      updateBirthPreview();
+      filledDate.value = todayLocal();
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setStatus("Отправка...", "muted");
+        submitBtn.disabled = true;
+
+        try {
+          birthDateAge.value = buildBirthDateAge();
+          birthPreview.textContent = birthDateAge.value;
+          birthPreview.className = "birth-preview";
+
+          const scheduleText = buildScheduleText();
+          if (!scheduleText) {
+            throw new Error("Отметьте хотя бы один вариант в графике работы.");
+          }
+          scheduleField.value = scheduleText;
+
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) {
+            throw new Error("Загрузите своё фото.");
+          }
+          if (file.size > MAX_PHOTO_SIZE) {
+            throw new Error("Фото слишком большое. Максимум 5 МБ.");
+          }
+
+          photoDataUrl.value = await fileToDataUrl(file);
+          photoName.value = file.name || "photo";
+
+          const fd = new FormData(form);
+          const data = Object.fromEntries(fd.entries());
+
+          const resp = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const json = await resp.json();
+          if (!resp.ok || !json.ok) {
+            throw new Error((json && json.message) || "Ошибка API");
+          }
+
+          form.reset();
+          updateBirthPreview();
+          birthDateAge.value = "";
+          filledDate.value = todayLocal();
+          scheduleField.value = "";
+          photoDataUrl.value = "";
+          photoName.value = "";
+          setStatus("Анкета отправлена.", "ok");
+        } catch (err) {
+          setStatus(`Ошибка: ${err.message}`, "err");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
